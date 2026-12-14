@@ -48,7 +48,7 @@ Key Findings
 
 Age is by far the strongest predictor: age shows a strong negative Pearson correlation (~ -0.44) with climate-sensitive mortality. Looking at the age distribution, climate-sensitive deaths spike sharply among infants and young children (ages 0–5), whereas non-climate-sensitive deaths are concentrated in older adult populations. Biologically, this reflects the high vulnerability of under-5 children to vector-borne and waterborne diseases (such as malaria and diarrheal illnesses).
 
-Seasonal & weather patterns: Climate-sensitive mortality fluctuates across the year—peaking around January (~69%) and November (~69%), and dipping in March (~60%) and September–October (~61%). Single-day raw temperature and precipitation show weak standalone linear correlations with the target, making engineered interaction and seasonal features necessary to capture weather effects.
+Seasonal & weather patterns: Climate-sensitive mortality fluctuates across the year peaking around January (~69%) and November (~69%), and dipping in March (~60%) and September–October (~61%). Single-day raw temperature and precipitation show weak standalone linear correlations with the target, making engineered interaction and seasonal features necessary to capture weather effects.
 
 Zone & Gender: Both Rural and Peri-urban zones exhibit high proportions of climate-sensitive cases (~63–68%), with slightly higher proportions observed among female records across both zones.
 
