@@ -37,7 +37,6 @@ Launch JupyterLab and run Success Daikwo Capstone.ipynb from top to bottom:
 
 jupyter lab
 
-Use code with caution.
 Methodology & Modeling Approach
 Exploratory Data Analysis: Examined target class balance, age density curves, rural vs. peri-urban mortality rates by gender, monthly seasonal trends, and Pearson correlations.
 
