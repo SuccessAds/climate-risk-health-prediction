@@ -29,8 +29,7 @@ How to Run It
 
 Clone this repository and ensure Python 3.10+ is installed along with pandas, numpy, matplotlib, seaborn, and scikit-learn:
    
-pip install pandas numpy matplotlib seaborn scikit-learn jupyterlab
-Use code with caution.
+pip install pandas, numpy, matplotlib,seaborn, scikit-learn, jupyterlab
 
 Place the dataset files (Train (1).csv and Test.csv) in the root directory.
 
