@@ -6,7 +6,7 @@ Coming from a Biology background, I wanted to approach this problem not just as 
 
 What’s Inside
 
-Climate_Risk_Health_Prediction.ipynb — My complete Jupyter Notebook, covering data cleaning, exploratory data analysis, feature engineering, model testing, hyperparameter tuning, and evaluation.
+Success Daikwo Capstone project .ipynb — My complete Jupyter Notebook, covering data cleaning, exploratory data analysis, feature engineering, model testing, hyperparameter tuning, and evaluation.
 
 submission.csv — My final predictions for the 1,030 unseen test records.
 
