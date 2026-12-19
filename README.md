@@ -1,63 +1,108 @@
-Climate Risk and Health Predictions — DSA Capstone Project Group 175
+Climate Risk & Health Prediction
 
-About the Project
+This repository contains my capstone project for the Digital SkillUp Africa (DSA) Data Science and Machine Learning course.
 
-Welcome to my Data Science and Machine Learning capstone project! As a biology graduate transitioning into data science, my goal with this project is to explore how environmental and demographic factors are linked to health outcomes in Uganda, and to build an end-to-end machine learning pipeline that predicts climate-sensitive mortality risk.
+Coming from a Biology background, I wanted to approach this problem not just as a numerical exercise but also through the lens of how extreme weather conditions affect human physiology. Using mortality and weather records from Uganda (3,146 training records and 1,030 test records), I developed a machine learning pipeline to predict whether a recorded death was climate-sensitive (1) or non-climate-sensitive (0).
 
-Project Overview
+What’s Inside
 
-Using demographic, geographic, and local weather records from Uganda (October 2007 to December 2022), this project predicts whether a recorded death is climate-sensitive (1) or not (0). Beyond building a predictive model, I focused on translating the data patterns into practical, epidemiological insights.
+Climate_Risk_Health_Prediction.ipynb — My complete Jupyter Notebook, covering data cleaning, exploratory data analysis, feature engineering, model testing, hyperparameter tuning, and evaluation.
 
-The Data
+submission.csv — My final predictions for the 1,030 unseen test records.
 
-Train (1).csv: Contains 3,146 records and 13 columns, with no missing values or duplicate IDs. Of these records, 2,047 (65.1%) are climate-sensitive (1) and 1,099 (34.9%) are non-climate-sensitive (0).
+How I Approached the Problem
 
-Features: ID, zone, gender, deathdate, age, avg_temperature, max_temperature, min_temperature, precipitation, latitude, longitude, location, and the target variable is_climate_sensitive.
+1. Checking and Cleaning the Data
 
-Test.csv: Contains 1,030 unlabeled records across 12 columns, held out completely from training and used to generate the final submission predictions.
+I started by examining all four files: Train.csv, Test.csv, data_dictionary.csv, and climate_features.csv.
 
-What’s in the Repository
-File	What it covers
+There were no missing values or duplicate IDs in the main dataset. I therefore focused on cleaning whitespace in the text columns and converting deathdate into properly formatted datetime objects.
 
-Success Daikwo Capstone.ipynb	Complete end-to-end workflow: data inspection, cleaning, EDA visualizations, feature engineering, model comparison, hyperparameter tuning, and feature importance.
+2. Exploring the Patterns (EDA)
 
-climate_risk_submission.csv	
+While examining the visualisations, a few interesting patterns emerged:
 
-Final test set predictions generated for the 1,030 records in Test.csv.
+Age follows a U-shaped risk pattern: Infants (age <= 1), children under five, and adults over 65 accounted for a considerably higher proportion of climate-sensitive deaths than working-age adults. This observation is consistent with biological considerations, particularly differences in thermoregulation and immune function among vulnerable age groups.
 
-How to Run It
+Seasonality and Geography: Mortality patterns varied noticeably across different months and between rural and peri-urban areas.
 
-Clone this repository and ensure Python 3.10+ is installed along with pandas, numpy, matplotlib, seaborn, and scikit-learn:
-   
-pip install pandas, numpy, matplotlib,seaborn, scikit-learn, jupyterlab
+3. Feature Engineering
 
-Place the dataset files (Train (1).csv and Test.csv) in the root directory.
+Rather than feeding raw columns directly into the model, I created additional features to capture potentially relevant environmental and demographic relationships.
 
-Launch JupyterLab and run Success Daikwo Capstone.ipynb from top to bottom:
+These included:
 
-jupyter lab
+* Diurnal Temperature Range (max_temperature - min_temperature): Created to capture daily temperature fluctuations.
+* Heat-Moisture Interaction: Combined temperature and rainfall to provide a rough representation of environmental conditions associated with heat stress and vector-borne disease risks.
+* Vulnerable Age Indicators: Created binary features (is_infant, is_under_5, and is_elderly) to identify potentially vulnerable age groups.
+* Cyclical Month Encoding: Applied sine (sin) and cosine (cos) transformations to represent seasonal patterns.
+* Geographical Feature Extraction: Extracted district names from location strings to incorporate geographical information into the models.
 
-Methodology & Modeling Approach
-Exploratory Data Analysis: Examined target class balance, age density curves, rural vs. peri-urban mortality rates by gender, monthly seasonal trends, and Pearson correlations.
+4. Model Testing and Tuning
 
-Feature Engineering: Created domain-specific variables including biological vulnerability flags (is_infant_under5, is_elderly_65plus), diurnal temperature range (max_temperature - min_temperature), rainfall-temperature interaction terms, heavy rainfall flags, and cyclical month encodings (sin/cos) to capture Uganda's rainy seasons.
+I implemented all preprocessing steps, including SimpleImputer, StandardScaler, and OneHotEncoder, within a Scikit-Learn Pipeline.
 
-Pipeline & Validation: Built a leak-free scikit-learn ColumnTransformer pipeline (SimpleImputer + StandardScaler + OneHotEncoder) and evaluated Logistic Regression, Random Forest, and Gradient Boosting using 5-fold Stratified Cross-Validation, followed by hyperparameter tuning via RandomizedSearchCV.
+I used 5-Fold Stratified Cross-Validation to evaluate model performance while maintaining a consistent preprocessing workflow and reducing the risk of data leakage.
 
-Key Findings
+After comparing five model configurations, Gradient Boosting emerged as the strongest performer. I subsequently optimised its parameters using RandomizedSearchCV.
 
-Age is by far the strongest predictor: age shows a strong negative Pearson correlation (~ -0.44) with climate-sensitive mortality. Looking at the age distribution, climate-sensitive deaths spike sharply among infants and young children (ages 0–5), whereas non-climate-sensitive deaths are concentrated in older adult populations. Biologically, this reflects the high vulnerability of under-5 children to vector-borne and waterborne diseases (such as malaria and diarrheal illnesses).
+Model Performance
 
-Seasonal & weather patterns: Climate-sensitive mortality fluctuates across the year peaking around January (~69%) and November (~69%), and dipping in March (~60%) and September–October (~61%). Single-day raw temperature and precipitation show weak standalone linear correlations with the target, making engineered interaction and seasonal features necessary to capture weather effects.
+The models were evaluated using mean ROC-AUC and F1-score across five-fold stratified cross-validation.
 
-Zone & Gender: Both Rural and Peri-urban zones exhibit high proportions of climate-sensitive cases (~63–68%), with slightly higher proportions observed among female records across both zones.
+1. Gradient Boosting (Tuned)
 
-Limitations
+* Mean ROC-AUC: 0.8213
+* Mean F1-Score: 0.8100
 
-Dominance of the age baseline: Because age alone separates a large proportion of climate-sensitive cases, single-day weather readings provide only incremental predictive lift over demographic features. Incorporating multi-week lagged rainfall, humidity, and vegetation indices (NDVI) would better capture disease incubation timelines.
+2. Gradient Boosting (Default)
 
-Associations, not causation: The models capture statistical patterns in historical mortality records and should be used for public health planning and awareness rather than clinical diagnosis.
- 
-Author: Success Daikwo Group 175
+* Mean ROC-AUC: 0.8125
+* Mean F1-Score: 0.8055
 
-Track: Data Science & Machine Learning (Digital SkillUp Africa)
+3. Logistic Regression
+
+* Mean ROC-AUC: 0.8058
+* Mean F1-Score: 0.8085
+
+4. Random Forest
+
+* Mean ROC-AUC: 0.8046
+* Mean F1-Score: 0.7945
+
+5. XGBoost
+
+* Mean ROC-AUC: 0.7859
+* Mean F1-Score: 0.7895
+
+Best Performing Model: Tuned Gradient Boosting
+
+The tuned Gradient Boosting model achieved the strongest overall performance, recording a mean ROC-AUC of 0.8213 and a mean F1-Score of 0.8100.
+
+These results indicate promising classification and discrimination performance across the cross-validation folds.
+
+The improvement over the default Gradient Boosting model also demonstrates the value of systematic hyperparameter optimisation.
+
+Main Takeaways
+
+1. Prioritising Early Warnings for Vulnerable Age Groups
+
+Weather alerts and community health outreach programmes, particularly in rural communities, should prioritise households with young children and elderly residents.
+
+2. Preparing Healthcare Facilities for Seasonal Changes
+
+Rural health facilities can use seasonal weather patterns to anticipate healthcare demands and stock essential supplies, including oral rehydration salts, antimalarials, and respiratory care supplies ahead of peak periods.
+
+3. Improving Water and Drainage Infrastructure in Peri-Urban Areas
+
+Heavy rainfall can increase the risk of waterborne diseases, particularly in communities with inadequate drainage and sanitation infrastructure.
+
+Tools Used
+
+* Python 3
+* Pandas
+* NumPy
+* Matplotlib
+* Seaborn
+* Scikit-Learn
+* XGBoost
